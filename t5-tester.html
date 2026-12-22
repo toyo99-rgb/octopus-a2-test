@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Octopus T5 Tester</title>
+<h1>Octopus T5 Tester</h1>
+<input id=t type=password placeholder=token size=60>
+<button id=b>Test</button>
+<pre id=o></pre>
+<script>
+b.onclick=async()=>{o.textContent='loading';try{let r=await fetch('https://octopus-review.ai/api/cli/me',{headers:{Authorization:'Bearer '+t.value.trim()}});o.textContent=r.status+' '+await r.text()}catch(e){o.textContent='ERROR '+e}};
+</script>
