@@ -1,0 +1,15 @@
+name: t5-test-mac
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - name: Curl Octopus me and repos
+        env:
+          OCTOPUS_T5_TOKEN: ${{ secrets.OCTOPUS_T5_TOKEN }}
+        run: |
+          echo '===ME==='
+          curl -s -w '\nSTATUS:%{http_code}\n' -H "Authorization: Bearer $OCTOPUS_T5_TOKEN" https://octopus-review.ai/api/cli/me
+          echo '===REPOS==='
+          curl -s -w '\nSTATUS:%{http_code}\n' -H "Authorization: Bearer $OCTOPUS_T5_TOKEN" https://octopus-review.ai/api/cli/repos
